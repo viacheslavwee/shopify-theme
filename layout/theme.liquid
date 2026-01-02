@@ -1,0 +1,575 @@
+
+<!doctype html>
+<html class="no-js" lang="{{ shop.locale }}">
+<head>
+{% render 'replo-head' %}  
+<script type='text/javascript'>
+(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function()
+{a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};
+a.queue=[];var s='script';r=t.createElement(s);r.async=!0;
+r.src=n;var u=t.getElementsByTagName(s)[0];
+u.parentNode.insertBefore(r,u);})(window,document,
+'https‍://sc-static.‍net/scevent.min.‍js');
+
+snaptr('init', '351be16c-b0ec-40a5-9e6c-7c728ec0dc39', {
+    'user_email': '{{ customer.email }}'
+});
+
+snaptr('track', 'PAGE_VIEW');
+</script>
+
+<script src="https://weem.weemco.com/uniclick.js?attribution=firstclick&cookiedomain=weemco.com&cookieduration=90&defaultcampaignid=648080f31d0b2e0001b9f3f1&regviewonce=false"></script>
+<script src="https://weem.weemco.com/events.js"></script>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W5SSFG8');
+</script>
+<!-- End Google Tag Manager -->
+<!-- Hotjar Tracking Code for Weem -->
+<script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:5037066,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script>  
+ <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "mxlmifiiq3");
+</script>
+{% comment %}
+{% if template.name == 'product' && product.handle contains 'navidium' %}
+<script>location.replace('/');</script>
+{% endif %}
+{% endcomment %}
+  {{ shop.metafields.loox["global_html_head"] }}
+  
+  
+  <meta name="facebook-domain-verification" content="6yo23y4szi632karv18uhxdss35paw" />
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_button }}">
+  
+  
+
+  {%- if canonical_url != blank  -%}
+    <link rel="canonical" href="{{ canonical_url }}">
+  {%- endif -%}
+
+  {%- if settings.favicon != blank -%}
+    <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png">
+  {%- endif -%}
+
+  {%- capture seo_title -%}
+    {%- if request.page_type == 'search' and search.performed == true -%}
+      {{ 'general.search.heading' | t: count: search.results_count }}: {{ 'general.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+    {%- else -%}
+      {{ page_title }}
+    {%- endif -%}
+    {%- if current_tags -%}
+      {%- assign meta_tags = current_tags | join: ', ' -%} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags -}}
+    {%- endif -%}
+    {%- if current_page != 1 -%}
+      &ndash; {{ 'general.meta.page' | t: page: current_page }}
+    {%- endif -%}
+    {%- assign escaped_page_title = page_title | escape -%}
+    {%- unless escaped_page_title contains shop.name -%}
+      &ndash; {{ shop.name }}
+    {%- endunless -%}
+  {%- endcapture -%}
+  <title>{{ seo_title | strip }}</title>
+
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  {% include 'social-meta-tags' %}
+
+  {{ 'theme.scss.css' | asset_url | stylesheet_tag }}
+
+  <script>
+    var theme = {
+      breakpoints: {
+        medium: 750,
+        large: 990,
+        widescreen: 1400
+      },
+      strings: {
+        addToCart: {{ 'products.product.add_to_cart' | t | json }},
+        soldOut: {{ 'products.product.sold_out' | t | json }},
+        unavailable: {{ 'products.product.unavailable' | t | json }},
+        regularPrice: {{ 'products.product.regular_price' | t | json }},
+        salePrice: {{ 'products.product.sale_price' | t | json }},
+        sale: {{ 'products.product.on_sale' | t | json }},
+        fromLowestPrice: {{ 'products.product.from_lowest_price_html' | t: lowest_price: '[price]' | json }},
+        vendor: {{'products.product.vendor' | t | json }},
+        showMore: {{ 'general.filters.show_more' | t | json }},
+        showLess: {{ 'general.filters.show_less' | t | json }},
+        searchFor: {{ 'general.search.search_for' | t | json }},
+        addressError: {{ 'sections.map.address_error' | t | json }},
+        addressNoResults: {{ 'sections.map.address_no_results' | t | json }},
+        addressQueryLimit: {{ 'sections.map.address_query_limit_html' | t | json }},
+        authError: {{ 'sections.map.auth_error_html' | t | json }},
+        newWindow: {{ 'general.accessibility.link_messages.new_window' | t | json }},
+        external: {{ 'general.accessibility.link_messages.external' | t | json }},
+        newWindowExternal: {{ 'general.accessibility.link_messages.new_window_and_external' | t | json }},
+        removeLabel: {{ 'cart.label.remove' | t: product: '[product]' | json }},
+        update: {{ 'cart.label.update' | t | json }},
+        quantity: {{ 'cart.label.quantity' | t | json }},
+        discountedTotal: {{ 'cart.label.discounted_total' | t | json }},
+        regularTotal: {{ 'cart.label.regular_total' | t | json }},
+        priceColumn: {{ 'cart.label.price_column' | t | json }},
+        quantityMinimumMessage: {{ 'products.product.quantity_minimum_message' | t | json }},
+        cartError: {{ 'cart.general.cart_error' | t | json }},
+        removedItemMessage: {{ 'cart.general.removed_item_html' | t: quantity: '[quantity]', link: '[link]' | json }},
+        unitPrice: {{ 'products.product.unit_price_label' | t | json }},
+        unitPriceSeparator: {{ 'general.accessibility.unit_price_separator' | t | json }},
+        oneCartCount: {{ 'cart.popup.cart_count' | t: count: 1 | json }},
+        otherCartCount: {{ 'cart.popup.cart_count' | t: count: '[count]' | json }},
+        quantityLabel: {{ 'cart.popup.quantity_label' | t: quantity_count: '[count]' | json }},
+        products: {{ 'general.search.products' | t | json }},
+        loading: {{ 'general.search.loading' | t | json }},
+        number_of_results: {{ 'general.search.number_of_results' | t: result_number: '[result_number]', results_count: '[results_count]' | json }},
+        number_of_results_found: {{ 'general.search.number_of_results_found' | t: results_count: '[results_count]' | json }},
+        one_result_found: {{ 'general.search.one_result_found' | t | json }}
+      },
+      moneyFormat: {{ shop.money_format | json }},
+      moneyFormatWithCurrency: {{ shop.money_with_currency_format | json }},
+      settings: {
+        predictiveSearchEnabled: {{ settings.predictive_search_enabled | json }},
+        predictiveSearchShowPrice: {{ settings.predictive_search_show_price | json }},
+        predictiveSearchShowVendor: {{ settings.predictive_search_show_vendor | json }}
+      }
+    }
+
+    document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+  </script>
+
+  {%- if request.page_type contains 'customers/' -%}
+    <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
+  {%- endif -%}
+
+  <script src="{{ 'lazysizes.js' | asset_url }}" async="async"></script>
+  <script src="{{ 'vendor.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+
+  {% render 'header-scripts.zipifypages', renderctx: 'thm' %}{{ content_for_header }}
+
+  {% include 'shogun-head' %}
+
+<!-- Global site tag (gtag.js) - Google Ads: 615718713 --> <script async src="https://www.googletagmanager.com/gtag/js?id=AW-615718713"></script>
+  <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-615718713'); </script>
+  <script async custom-element="amp-analytics" src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js" ></script>
+{% if product.handle == "bogo-sale" %}
+  <style>
+     @media only screen and (max-width: 749px) {
+    .site-header .h2 {
+      margin: 0; }
+       .site-header .h2 img {
+      padding: 10px; } 
+       .visible label{
+         display:none;
+       }
+       .visible button{
+         margin-top:0 !important;
+       }
+      .template-product .main-content {
+        padding-top: 0px;
+      }
+     }
+    
+  </style>
+  {% endif %}
+  
+ <script>
+    window.Shopify = window.Shopify || {theme: {id: {{ theme.id }}, role: '{{ theme.role }}' } };
+    window._template = {
+        directory: "{{ template.directory }}",
+        name: "{{ template.name }}",
+        suffix: "{{ template.suffix }}"
+    }
+  </script> 
+  <script src="https://cdn.intelligems.io/ff22f03f189c.js"></script>
+
+
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const campaignName = params?.get("utm_term");
+const source = params?.get("utm_source");
+const pathname = window?.location?.pathname;
+console.log(`Pathname is "${pathname}"`);
+
+const conditionFirst = source === 'facebook' && campaignName?.toLowerCase()?.includes("sam");
+const conditionSecond = params?.size === 1 && !!(params?.get("fbclid"));
+
+if (pathname?.includes("products/hair-skin-nails-1") && (conditionFirst || conditionSecond)) {
+  console.log("This is Sam facebook ad");
+  const newLink = `/products/hair-skin-nails-pbf${window.location.search}`;
+  console.log(newLink);
+  window.location.href = newLink;
+}
+</script>
+
+
+
+
+
+
+
+{% comment %} Klaviyo test {% endcomment %}
+{% comment %} <script type="text/javascript" async="" src="https://static.klaviyo.com/onsite/js/XkEStC/klaviyo.js"></script> {% endcomment %}
+{% comment %} Klaviyo test {% endcomment %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% render 'abconvert-url-redirect-test' %}
+</head>  
+<body class="{% if template contains 'new-bogo' %}new-bogo{% endif %} template-{{ request.page_type | handle }} {{ product.handle }}">
+  
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5SSFG8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  
+  <a class="in-page-link visually-hidden skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+  {%- if settings.enable_ajax -%}
+    {% include 'cart-popup' %}
+  {%- endif -%}
+
+  {% section 'header' %}
+
+
+  <div class="page-container drawer-page-content" id="PageContainer">
+
+    <main class="main-content js-focus-hidden" id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    <div id="slideshow-info" class= accesskey"true">
+      {{- 'sections.slideshow.navigation_instructions' | t -}}
+    </div>
+
+  </div>
+
+  <ul hidden>
+    <li id="a11y-refresh-page-message">{{ 'general.accessibility.refresh_page' | t }}</li>
+    <li id="a11y-selection-message">{{ 'general.accessibility.selection_help' | t }}</li>
+  </ul>
+  
+<script type='text/javascript'>
+window.__lo_site_id = 248793;
+
+	(function() {
+		var wa = document.createElement('script'); wa.type = 'text/javascript'; wa.async = true;
+		wa.src = 'https://d10lpsik1i8c69.cloudfront.net/w.js';
+		var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(wa, s);
+	  })();
+  
+  
+	</script>  
+<!--   Ian' main nav issue -->
+  {% comment %}
+{% include 'globo.menu.script' %}  
+{% include 'globo.menu.action' %}
+{% endcomment %}
+  
+{% render 'page-footer.zipifypages', renderctx: 'thm', ocuapp: ocuapp %}
+  
+  <!-- Global site tag (gtag) - Google Ads: 615718713 --> <amp-analytics type="gtag" data-credentials="include"> <script type="application/json"> { "vars": { "gtag_id": "AW-615718713", "config": { "AW-615718713": { "groups": "default" } } }, "triggers": { } } </script> </amp-analytics>
+  
+  {% render 'globo.preorder.script' %}
+  
+	{{ shop.metafields.loox["global_html_body"] }}
+
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5SSFG8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!--   Navidium app | Updated: Sep 12, 2022 -->
+  {% include 'navidium-widget-v4' %}
+{% if content_for_header contains 'session-recording-now.herokuapp.com' %}{% render 'screen-recording-now' %}{% endif %}
+</body>
+
+{{ 'custom.css' | asset_url | stylesheet_tag }} 
+{{ 'croev-custom.css' | asset_url | stylesheet_tag }}
+
+  
+<script>
+  
+  $(document).ready(function() {
+
+    $( "<p>Test</p>" ).appendTo( ".minicart-action" );
+    $(function() {
+      $('.minicart-action').addClass('expand');
+    });
+    
+     //$( "body" ).on('click','#shopify-section-1596880853466,#shopify-section-16057763670b37959d',function(){
+     	//window.location = '/collections/all';
+     //});
+    
+  });
+  
+jQuery(document).ready(function(){
+	jQuery('.site-header__icon.site-header__cart').click(function(){
+		window.location.href = "https://weemco.com/cart";
+	});
+});
+</script>
+
+  <script>
+  
+  $(document).ready(function() {
+
+//     $('.thumbnails-slider--active ul').slick({
+//   dots: true,
+//   infinite: true,
+//   speed: 300,
+//   slidesToShow: 1,
+//      responsive: [
+//         {
+//            breakpoint: 767,
+//            settings: "unslick"
+//         }
+//      ]
+// });
+    
+  });
+  
+
+</script>
+  <!-- Ian's Updates  Floating ATC -->
+  <script>
+// if ($(window).width() <= 767) {
+//   $('#addtocart').addClass('visible');
+// } else {
+//   $(window).scroll(function(){
+//     if ($(this).scrollTop() > 100){  
+//       $('#addtocart').addClass('visible');
+//     } else {
+//       $('#addtocart').removeClass('visible');
+//     }
+//   });
+// }
+   function isMobile() {
+  return /Mobi|Android/i.test(navigator.userAgent);
+}
+
+$(window).scroll(function() {
+  if (isMobile()) {
+    $('#addtocart').addClass('visible');
+  }
+});
+</script>
+  
+<!--   end of Floating ATC -->
+  
+  
+ 
+</html>
+
+
+{% if product.handle != 'bogo-sale' %}  <!--   Ian's Update -->
+<!-- Begin Shopify-Afterpay JavaScript Snippet (v1.0.12) -->
+<script type="text/javascript">
+// Overrides:
+// var afterpay_min = 0.04;            // As per your Afterpay contract.
+// var afterpay_max = 2000.00;         // As per your Afterpay contract.
+// var afterpay_cbt_enabled = false;   // As per your Afterpay contract; change to true to display Cross-Border Trade artwork (for AU/NZ).
+// var afterpay_logo_theme = 'colour'; // Can be 'colour', 'black' or 'white'.
+// var afterpay_product_selector = '#product-price-selector';
+// var afterpay_cart_integration_enabled = true;
+// var afterpay_cart_static_selector = '#cart-subtotal-selector';
+
+// Non-editable fields:
+var afterpay_shop_currency = {{ shop.currency | json }};
+var afterpay_cart_currency = {{ cart.currency.iso_code | json }};
+var afterpay_shop_money_format = {{ shop.money_format | json }};
+var afterpay_shop_permanent_domain = {{ shop.permanent_domain | json }};
+var afterpay_theme_name = {{ theme.name | json }};
+var afterpay_product = {{ product | json }};
+var afterpay_current_variant = {{ product.selected_or_first_available_variant | json }};
+var afterpay_cart_total_price = {{ cart.total_price | json }};
+var afterpay_js_snippet_version = '1.0.12';
+</script>
+<script type="text/javascript" src="https://static.afterpay.com/shopify-afterpay-javascript.js"></script>
+<!-- End Shopify-Afterpay JavaScript Snippet (v1.0.12) -->
+{% endif %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const afterpayParagraph = document.querySelector(".afterpay-paragraph");
+    if (afterpayParagraph) {
+        afterpayParagraph.style.display = "none";
+    }
+});
+
+</script>
+
+<style>
+  .black-friday-bogo-1 .announcement-bar{
+  display: none !important;
+}
+
+.black-friday-bogo-1 .site-header{
+  display: none !important;
+}
+</style>
+
+<!--CUSTOM-->
+
+<style>
+
+  .hero--adapt, .hero-fixed-width__image{
+    max-height: inherit !important;
+  }
+
+  #shopify-section-collection-template li form {
+    display: block !important;
+  }
+  
+  /*.grid__item form{
+    position: relative !important;
+    z-index: 9 !important;
+  }*/
+
+  #shopify-section-product-recommendations{
+    display: none !important;
+  }
+
+  .product-single__meta square-placement, 
+  .cart__footer square-placement{
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  @media only screen and (max-width:767px){
+    .product-card__title.h4{
+      font-size: 16px !important;
+    }
+  }
+
+  @media only screen and (max-width:336px){
+    .product-card__title.h4{
+      font-size: 15px !important;
+    }
+    
+    .page-width{
+      padding-left: 18px !important;
+      padding-right: 18px !important;
+    }
+  }
+  
+</style>

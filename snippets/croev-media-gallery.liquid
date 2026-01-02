@@ -1,0 +1,36 @@
+{% comment %}
+  Renders a media gallery for the product.
+  Media types include: image, video, external_video and model.
+
+  Accepts:
+  - product: The product object.
+{% endcomment %}
+
+{% if product %}
+  <div id="croev-gallery">
+    <div id="croev-thumbnails-container">
+      <div id="croev-thumbnails">
+        {% for media in product.media %}
+          {% unless forloop.last %}
+            <img class="croev-thumbnail" src="{{ media | img_url: '300x300' }}" alt="{{ media.alt }}" data-full-size="{{ media | img_url: 'master' }}" />
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </div>
+    <div id="croev-featuredImage">
+      <img id="croev-featured" src="{{ product.featured_media | img_url: 'master' }}" alt="Featured Image">
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var thumbnails = document.querySelectorAll('.croev-thumbnail');
+    thumbnails.forEach(function (thumbnail) {
+      thumbnail.addEventListener('click', function () {
+        var fullSizeUrl = thumbnail.getAttribute('data-full-size');
+        document.getElementById('croev-featured').src = fullSizeUrl;
+      });
+    });
+  });
+</script>

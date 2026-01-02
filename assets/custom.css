@@ -1,0 +1,84 @@
+body.gm-menu-installed .gm-menu {
+  background-color: transparent !important;
+}
+.product-single__meta {
+  height: auto;
+}
+#shopify-section-16057763670b37959d
+  .feature-row__item.feature-row__text.feature-row__text--left {
+  text-align: center;
+  position: absolute;
+  top: 8.3%;
+}
+.limited-time-health-bundle .product-single__description {
+  border: 0 !important;
+}
+.limited-time-health-bundle .main-product-collapse {
+  top: 680px;
+}
+.main-radio-variants li input[type="radio"]:after {
+  background-color: transparent !important;
+  border: none !important;
+}
+shopify-payment-terms {
+  display: none;
+}
+@media screen and (max-width: 400px) {
+  #shopify-section-16057763670b37959d
+    .feature-row__item.feature-row__text.feature-row__text--left {
+    text-align: center;
+    position: absolute;
+    top: 7.8%;
+  }
+  .flexslider a.action_button {
+    padding: 50px 10px;
+    font-size: 10px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .product-single__meta {
+    padding: 0px 10px 20px;
+  }
+}
+
+/* @media screen and (min-width: 576px){
+  div#accordion {
+    max-height: 400px !important;
+    min-height: 150px !important;
+    overflow: scroll;
+}
+} */
+
+@media screen and (max-width: 480px) {
+  .mobile-hero-wrapper {
+    position: relative;
+  }
+
+  .mobile-hero-wrapper
+    .feature-row
+    .feature-row__item.feature-row__text.feature-row__text--left {
+    top: 63% !important;
+  }
+
+  .mobile-hero-wrapper
+    .feature-row
+    .feature-row__item.feature-row__text.feature-row__text--left
+    a.btn {
+    font-size: 12px;
+    padding: 8px 22px !important;
+  }
+}
+
+/*@media (max-width: 798px){
+  .flexslider a.action_button {
+    padding: 10px 10px;font-size: 10px;
+  }
+}*/
+.product-single__description.rte{
+border: 0 !important;
+}
+
+.product__policies.rte{
+display: none;
+}

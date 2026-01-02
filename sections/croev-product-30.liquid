@@ -1,0 +1,520 @@
+<script>
+  function toggleSubscriptionDetails() {
+    var subscribeOption = document.querySelectorAll('input[name="selling-plan"]')[1];
+    var detailsDiv = document.getElementById('subscribeDetails');
+
+    if(subscribeOption.checked) {
+        detailsDiv.classList.add('show');
+    } else {
+        detailsDiv.classList.remove('show');
+    }
+  }
+
+  function updateOptionStyle() {
+    // Get all the custom radio buttons
+    var radios = document.querySelectorAll('.custom-sub-radio');
+  
+    // Loop through each radio button
+    radios.forEach(function(radio) {
+      // Get the parent .custom-sub-option div related to the radio button
+      var option = radio.closest('.custom-sub-option');
+  
+      if (radio.checked) {
+        // If the radio button is checked, update the border and background color
+        option.style.border = '2px solid #0A7F90';
+        option.style.backgroundColor = '#fff';
+      } else {
+        // If the radio button is not checked, revert to the default style
+        option.style.border = '2px solid #D4F8FF';
+        option.style.backgroundColor = '#fff'; // or whatever the default color is
+      }
+    });
+  }
+
+  function updateSubscriptionPrices(selectedVariant) {
+    // Assuming `data_price` attribute holds the variant's price
+    let variantPrice = parseFloat(selectedVariant.getAttribute('data_price'));
+
+    // Calculate new subscription prices
+    let subPriceNew = variantPrice * 0.7; // e.g., 10% discount for subscription
+
+    function formatPrice(price) {
+      return price % 1 === 0 ? price.toString() : price.toFixed(2);
+    }
+
+    // Update the subscription price display
+    document.querySelectorAll('.croev-sub-price_old').forEach(function(el) {
+      el.textContent = '$' + formatPrice(variantPrice); // Update as needed to match your format
+    });
+    document.querySelectorAll('.croev-sub-price_new').forEach(function(el) {
+      el.textContent = '$' + formatPrice(subPriceNew); // Update as needed to match your format
+    });
+    document.querySelector('.croev-sub-price_one-new').textContent = '$' + formatPrice(variantPrice); // Update as needed to match your format
+  }
+  
+  // This function toggles the disabled state of the selling_plan input based on the selected option
+  function toggleSellingPlanInput() {
+    // Get the selling_plan select element
+    var sellingPlanSelect = document.querySelector('.frequency-el');
+    var oneTimePurchaseRadio = document.getElementById('onetime-{{ section.id }}');
+    
+    // Check if one time purchase is selected
+    if (oneTimePurchaseRadio.checked) {
+      // Remove the 'name' attribute to exclude it from form submission
+      sellingPlanSelect.removeAttribute('name');
+    } else {
+      // Add back the 'name' attribute to include it in form submission
+      sellingPlanSelect.setAttribute('name', 'selling_plan');
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    updateOptionStyle();
+    
+    var subscribeOption = document.querySelectorAll('input[name="selling-plan"]')[0];
+    var oneTimeOption = document.querySelectorAll('input[name="selling-plan"]')[1];
+
+    subscribeOption.addEventListener('change', function() {
+      updateOptionStyle();
+      toggleSubscriptionDetails();
+    });
+    oneTimeOption.addEventListener('change', function() {
+      updateOptionStyle();
+      toggleSubscriptionDetails();
+    });
+
+    document.querySelectorAll('.custom-radio').forEach(function(radio) {
+      radio.addEventListener('change', function(e) {
+        updateSubscriptionPrices(e.target);
+      });
+    });
+
+    var form = document.querySelector('[data-product-form]');
+    var oneTimePurchaseRadio = document.getElementById('onetime-{{ section.id }}');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevent the default form submission
+
+      var formData = new FormData(form);
+      if (oneTimePurchaseRadio.checked) {
+        formData.delete('selling_plan'); // Remove 'selling_plan' from the submission data
+      }
+
+      // Example: Submitting form data using Fetch API
+      fetch(form.action, {
+        method: 'POST',
+        body: formData,
+      })
+      .then(data => {
+        console.log('Success:', data);
+        window.location.href = '/cart';
+      })
+    });
+
+    var mainAddToCart = document.querySelector('.croev-pdp_add-to-cart');
+    var stickyAddToCart = document.getElementById('sticky-add-to-cart');
+
+    function checkVisibility() {
+      var rect = mainAddToCart.getBoundingClientRect();
+      var isVisible = (rect.top >= 0 && rect.bottom <= window.innerHeight);
+      if (isVisible) {
+        stickyAddToCart.style.display = 'none';
+      } else {
+        stickyAddToCart.style.display = 'block';
+      }
+    }
+
+    window.addEventListener('scroll', checkVisibility);
+    window.addEventListener('resize', checkVisibility);
+    checkVisibility();
+
+    function updateFrequencySelect(selectedBundle) {
+      var frequencySelect = document.querySelector('.frequency-el');
+      var newValue;
+      var newIndex;
+      
+      console.log('Frequency select element:', frequencySelect);
+      console.log('Selected bundle value:', selectedBundle.value);
+      if (selectedBundle.value == '47725678493909') {
+        console.log('Setting to 1 Month');
+        newValue = '3788177621'; // Set to 1 Month
+        newIndex
+         = 0; // Assuming 1 Month is the first option
+      } else if (selectedBundle.value == '47725678526677') {
+        console.log('Setting to 3 Months');
+        newValue = '3788210389'; // Set to 3 Months
+        newIndex = 1; // Assuming 3 Months is the second option
+      } else {
+        console.log('No matching bundle found');
+        return;
+      }
+  
+      // Set the value and selectedIndex
+      frequencySelect.value = newValue;
+      frequencySelect.selectedIndex = newIndex;
+  
+      // Ensure the correct option is visually selected
+      Array.from(frequencySelect.options).forEach(function(option) {
+        option.selected = (option.value == newValue);
+      });
+  
+      console.log('Frequency select value after force update:', frequencySelect.value);
+      console.log('Frequency select selectedIndex after force update:', frequencySelect.selectedIndex);
+      console.log('Selected option text:', frequencySelect.options[frequencySelect.selectedIndex].text);
+    }
+  
+    // Get all bundle radio buttons
+    var bundleRadios = document.querySelectorAll('.custom-radio');
+  
+    // Add event listener to each radio button
+    bundleRadios.forEach(function(radio) {
+      radio.addEventListener('change', function(e) {
+        console.log('Radio button changed:', e.target.value);
+        updateFrequencySelect(e.target);
+      });
+    });
+  
+    // Initial update based on the preselected bundle
+    var selectedBundle = document.querySelector('.custom-radio:checked');
+    if (selectedBundle) {
+      updateFrequencySelect(selectedBundle);
+    }
+  });
+</script>
+
+<div class="croev-pdp-container">
+  <div>
+    {% render 'croev-media-gallery', product: product %}
+    <div class="single-review-desktop">
+      {% render 'croev-single-review', url: "https://judgeme.imgix.net/weem/1711279960__img_3432__original.jpeg", name: "Kelli K.", review: "“I have noticed a significant difference in my hair. Less shedding, more length and also new growth, I’m 50 years old and my hair has never been more full, long and strong!”" %}
+    </div>
+  </div>
+
+  <div class="croev-pdp-content">
+    <h1 class="croev-pdp_title">{{ product.title | replace: ' (30%)', '' }}</h1>
+    {% if product.title == "Hair.Skin.Nails" %}
+      <p class="croev-pdp_subtitle">Plant-Based, Clinically Tested Hair Health Blend</p>
+    {% endif %}
+    {% render 'croev-stars-socialproof', reviews_count: product.metafields.reviews.rating_count %}
+
+    <div class="croev-pdp_benefits">
+      <div class="croev-pdp_benefit">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+          <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+        </svg>        
+        <p>Reduces hair fallout and promotes new hair growth, for a more confident you</p>
+      </div>
+
+      <div class="croev-pdp_benefit">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+          <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+        </svg>        
+        <p>Combats hair thinning and heals your scalp</p>
+      </div>
+
+      <div class="croev-pdp_benefit">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+          <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+        </svg>        
+        <p>Gives you fuller, healthier hair</p>
+      </div>
+    </div>
+
+    {% form 'product', product, data-productid: product.id, novalidate: 'novalidate', data-product-form: '' %}
+      {% unless settings.disable_autogenerated_payment_terms %}
+        {{ form | payment_terms }}
+      {% endunless %}
+
+      <div class="subscriptions">
+        <div class="custom-sub-option">
+          <input checked type="radio" name="selling-plan" id="sub-{{ section.id }}" value="sub" class="custom-sub-radio" />
+          <label for="sub-{{ section.id }}">
+            <div class="bestseller-badge">Bestseller</div>
+            <span class="custom-sub-radio-actual"></span>
+            <div class="sub-option">
+              <div class="sub-option-text">
+                <div>Subscribe & <b>Save 30%</b></div>
+              </div>
+
+              <div class="sub-option-price" id="sub-option-price-{{ section.id }}">
+                <span class="croev-sub-price_old">{{ product.variants.first.price | money_without_trailing_zeros }}</span>
+                <span class="croev-sub-price_new">{{ product.variants.first.price | times: 0.7 | money_without_trailing_zeros }}</span>
+              </div>
+            </div>
+
+            <div class="details" id="subscribeDetails">
+              <span class="sub-details_title">Why Subscribe?</span>
+              <div class="croev-pdp-sub_benefits">
+                <div class="croev-pdp-sub_benefit">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                  </svg>        
+                  <p>Saves You Money Monthly</p>
+                </div>
+          
+                <div class="croev-pdp-sub_benefit">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                  </svg>        
+                  <p>Stay On Top Of Your Hair Wellness Routine</p>
+                </div>
+          
+                <div class="croev-pdp-sub_benefit">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                  </svg>        
+                  <p>Cancel Anytime</p>
+                </div>
+              </div>
+              <div class="frequency-selector">
+                  <!-- Frequency selector here -->
+                <label class="frequency-label" for="frequency">Delivery Every</label>
+                <div class="frequency-wrapper">
+                  <select class="frequency-el" id="selling_plan_{{ product.id }}" name="selling_plan" disabled>
+                      <option value="3788177621">1 Month</option>
+                      <option value="3788210389">3 Months</option>
+                      <!-- Add more options here -->
+                  </select>
+                </div>
+              </div>
+            </div>
+          </label>
+        </div>
+        <div class="custom-sub-option">
+          <input type="radio" name="selling-plan" id="onetime-{{ section.id }}" value="one-time" class="custom-sub-radio" />
+          <label for="onetime-{{ section.id }}">
+            <span class="custom-sub-radio-actual"></span>
+            <div class="sub-option">
+              <div class="sub-option-text">
+                <div>One Time Purchase</div>
+              </div>
+
+              <div class="sub-option-price" id="sub-option-price-{{ section.id }}">
+                <span class="croev-sub-price_one-new">{{ product.variants.first.price | money_without_trailing_zeros }}</span>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      {% unless product.has_only_default_variant %}
+        <div id="option3" class="croev-pdp_variant-wrapper" id="buy">
+          {% for variant in product.variants %}
+            {% unless variant.title contains '6 Bottles' %}
+              <input 
+                {% if forloop.first %}
+                  checked
+                {% endif %}
+                {% unless variant.available %} disabled {% endunless %}
+                type="radio" 
+                name="id" 
+                id="radio-{{ variant.id }}" 
+                value="{{ variant.id }}" 
+                class="custom-radio"
+
+                data-productid="{{ product.id }}"
+                data_price="{{ variant.price | money_without_currency }}"
+                data_compare_at_price="{{ variant.compare_at_price | money_without_currency }}"
+              />
+              <label for="radio-{{ variant.id }}">
+                <div class="option" {% if forloop.first %}style="padding-top: 10px;"{% endif %}>
+                  {% if forloop.first == false %}
+                    <div class="savings">
+                      {% assign savings = variant.compare_at_price | minus: variant.price %}
+                      {% assign savings_percent = savings | times: 100 | divided_by: variant.compare_at_price %}
+                      {% if savings > 0 %}
+                        <span>FREE Shipping</span>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                  {% assign parts = variant.title | split: ' -' %}
+                  {% assign product_title = parts[0] %}
+
+                  {% assign parts = variant.title | split: ' Bottle' %}
+                  {% if parts.size > 1 %}
+                    {% assign product_quantity = parts[0] %}
+                  {% else %}
+                    {% assign parts = variant.title | split: ' Bottles' %}
+                    {% assign product_quantity = parts[0] %}
+                  {% endif %}
+
+                  <div class="option-text">
+                    {{ product_title }}
+                  </div>
+                  <img src="{{ variant.featured_image.src | img_url: '200x'}}">
+
+                  <div class="croev-option-price">
+                    {% if variant.compare_at_price > variant.price and forloop.first == false %}
+                      <span class="compare-at-price">{{ variant.compare_at_price | money_without_trailing_zeros }}</span>
+                    {% endif %}
+                    <span class="croev-price">{{ variant.price | money_without_trailing_zeros }}</span>
+                  </div>
+
+                  {% unless forloop.first %}
+                    <div class="croev-option-price_each">
+                      <span>{{ variant.price | divided_by: product_quantity | money_without_trailing_zeros }} each</span>
+                    </div>
+                  {% endunless %}
+                </div>
+              </label>
+            {% endunless %}
+          {% endfor %}  
+        </div>
+      {% endunless %}
+
+      <button type="submit" name="add"
+        class="croev-pdp_add-to-cart"
+        {% if settings.enable_ajax %}aria-haspopup="dialog"{% endif %}
+        data-add-to-cart>
+        <span class="add_to_cart_span" data-add-to-cart-text>
+            {{ 'products.product.add_to_cart' | t | upcase }}
+        </span>
+        <span class="hide" data-loader>
+          {% include 'icon-spinner' %}
+        </span>
+      </button>
+      {% render 'croev-objection-handlers' %}
+    {% endform %}
+
+    <div class="single-review-mobile">
+      {% render 'croev-single-review', url: "https://judgeme.imgix.net/weem/1711279960__img_3432__original.jpeg", name: "Kelli K.", review: "“I have noticed a significant difference in my hair. Less shedding, more length and also new growth, I’m 50 years old and my hair has never been more full, long and strong!”" %}
+    </div>
+  </div>
+</div>
+
+<div class="croev-info">
+  <div class="croev-info-wrapper">
+    <h1>REGAIN YOUR CONFIDENCE BACK</h1>
+    <p>Hair.Skin.Nails promotes your hair, skin and nails overall health, strength and growth. See yourself better in the mirror with Weem.</p>
+
+    <div class="croev-grid">
+      <div class="grid-item">
+        <h3>Plant-based, Vegan Ingredients</h3>
+        <p>Cruelty-free, powerful ingredients that actually work</p>
+      </div>
+
+      <div class="grid-item">
+        <h3>Tested & Backed by 10,000+ Women</h3>
+        <p>Scientist backed it, and our customers did too</p>
+      </div>
+
+      <div class="grid-item">
+        <h3>Free of Toxic Chemicals</h3>
+        <p>Because we actually care about you & your wellbeing</p>
+      </div>
+
+      <div class="grid-item">
+        <h3>Fuller Looking Hair in 90 Days</h3>
+        <p>Most customers reported improvements in just 90 days</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="croev-moreproof">
+  <h1>SEE RESULTS IN AS LITTLE AS 90 DAYS</h1>
+  <div class="croev-moreimages">
+    {% for media in product.media %}
+      {% unless forloop.index < 2 or forloop.index > 6 %}
+        <img src="{{ media | img_url: '300x300' }}" alt="{{ media.alt }}" data-full-size="{{ media | img_url: 'master' }}" />
+      {% endunless %}
+    {% endfor %}
+  </div>
+  {% render 'croev-stars-socialproof', reviews_count: product.metafields.reviews.rating_count %}
+</div>
+
+<div id="croev-scrolling-text">
+  <span class="marquee">IRRESISTIBLY TASTY <span class="circle">●</span> PLANT-BASED <span class="circle">●</span> CLINICALLY TESTED <span class="circle">●</span>&nbsp;</span>
+  <span class="marquee">IRRESISTIBLY TASTY <span class="circle">●</span> PLANT-BASED <span class="circle">●</span> CLINICALLY TESTED <span class="circle">●</span>&nbsp;</span>
+  <span class="marquee">IRRESISTIBLY TASTY <span class="circle">●</span> PLANT-BASED <span class="circle">●</span> CLINICALLY TESTED <span class="circle">●</span>&nbsp;</span>
+</div>
+
+<div class="croev-dailyuse">
+  <div>
+    <h1>BENEFITS OF DAILY USE</h1>
+    <p class="consistency">Consistency is crucial for your hair health journey. That's why you <span class="consistency-offer">get a 30% discount when you subscribe</span>, because we want you to stay on top of your hair wellness routine.</p>
+
+    <a href="#buy" class="cta-buy-link">
+      Subscribe & Get 30% Off
+    </a>
+  </div>
+  <div>
+    <div class="dailyuse-item">
+      <img src="https://cdn.shopify.com/s/files/1/0440/6358/8505/files/Woman_Combing_Hair.png?v=1714206131">
+      <div>
+        <h3>Thicker, Silkier Hair</h3>
+        <p>Our blend helps you achieve fuller, silkier hair that you can't resist running your fingers through.</p>
+      </div>
+    </div>
+
+    <div class="dailyuse-item">
+      <img src="https://cdn.shopify.com/s/files/1/0440/6358/8505/files/Woman_s_Hair.png?v=1714206131">
+      <div>
+        <h3>Reduced Hair Loss & Thinning</h3>
+        <p>Fights hair loss & thinning, no matter if it's due to stress, hormones or genetics.</p>
+      </div>
+    </div>
+
+    <div class="dailyuse-item">
+      <img src="https://cdn.shopify.com/s/files/1/0440/6358/8505/files/Skin.png?v=1714206131">
+      <div>
+        <h3>Visible New Hair & Healthier Scalp</h3>
+        <p>Heals your scalp with all the nutrients it needs to grow new, healthy hair.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="croev-ingredients">
+  <div class="croev-ingredients-wrapper">
+    <h1>THE MAGIC IS IN THE INGREDIENTS</h1>
+    <p>Hair.Skin.Nails contains tested & proven to work ingredients that combat thinning hair, brittle nails and bad skin.</p>
+
+    <div class="croev-grid">
+      <div class="grid-item">
+        <h3>Biotin</h3>
+        <p>Supports your body production of Keratin and Collagen</p>
+      </div>
+
+      <div class="grid-item">
+        <h3>Vitamins A, C and E</h3>
+        <p>Neutralize follicle-damaging free radicals and heal the damage</p>
+      </div>
+
+      <div class="grid-item">
+        <h3>Vitamins B5, B6 and B12</h3>
+        <p>Supports your body production of Keratin and Collagen</p>
+      </div>
+
+      <div class="grid-item">
+        <h3>Zinc</h3>
+        <p>Promotes & help maintain scalp health, great for your overall wellbeing</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="croev-dailyuse">
+  <div>
+    <h1>JUST 2 GUMMIES. EVERY DAY.</h1>
+    <p>We know you’ve tried every possible solution available. Hair.Skin.Nails is what you were missing. Easy to take, clean ingredients and real results.</p>
+  </div>
+  <img src="https://cdn.shopify.com/s/files/1/0440/6358/8505/files/table.png">
+</div>
+
+<div style='clear:both'></div>
+      <div class="page-width"><div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-auto-install='false'>
+        {{ product.metafields.judgeme.widget }}
+      </div></div>
+
+
+<div id="sticky-add-to-cart" class="croev-sticky-add-to-cart">
+  <button type="button" id="sticky-add-to-cart-btn" class="croev-pdp_add-to-cart">
+    <span class="add_to_cart_span" data-add-to-cart-text>
+      ADD TO CART
+    </span>
+    <span class="hide" data-loader>
+      {% include 'icon-spinner' %}
+    </span>
+  </button>
+</div>

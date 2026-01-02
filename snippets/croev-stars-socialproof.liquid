@@ -1,0 +1,16 @@
+{% comment %}
+  Renders a line with start and a piece of copy about number of reviews
+
+  Accepts:
+    - `reviews_count` - number of reviews
+    - `reviews_url` - url to reviews page
+{% endcomment %}
+
+<div class="croev-socialproof_container">
+  <div class="croev-socialproof_stars">
+    <img src="https://cdn.shopify.com/s/files/1/0440/6358/8505/files/stars.png?v=1712313967" alt="Reviews Stars">
+  </div>
+  <div class="croev-socialproof_copy">
+    Approved By <b><a href="{{ reviews_url }}" class="croev-socialproof_link">{{ reviews_count }} </a> Confident</b> Women
+  </div>
+</div>

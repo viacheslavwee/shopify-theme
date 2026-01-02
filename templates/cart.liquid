@@ -1,0 +1,23 @@
+{% comment %}
+  The contents of the cart.liquid template can be found in /sections/cart-template.liquid
+{% endcomment %}
+
+{% section 'cart-template' %}
+
+{% comment %} Ivan Edit  {% endcomment %}
+<script type="text/javascript">
+    pintrk('track','addtocart', {
+     value:{{ cart.total_price | times: 0.01 }},  
+     order_quantity: 1,
+     currency: '{{ shop.currency }}',
+     line_items: [
+       {%- for line_item in cart.items -%}
+         {
+         product_id:{{ line_item.product_id }},  
+         product_name:"{{ line_item.title }}",                      
+         product_category:'all',
+      },{% endfor %} 
+      ]
+  });
+</script>
+{% comment %} Ivan Edit  {% endcomment %}
